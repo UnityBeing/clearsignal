@@ -1,0 +1,143 @@
+# ClearSignal — Defensive Open Patent Claims
+
+> CC0 1.0 Universal. Public Domain Dedication.
+> Defensive: if any entity sues contributors for infringement,
+> all OIN-member patents held by that entity are licensed royalty-free.
+
+---
+
+## Claim 1 — The Ghost Signal Protocol
+
+A method for consent-based partner health status sharing comprising:
+
+1. A first device performs a health scan at time T₀ and produces a
+   result state (CLEAR or FLAGGED).
+
+2. At time T₀ + Δt, a second device (partner) requests status.
+
+3. If Δt ≤ threshold_max AND result state = CLEAR:
+   - Transmit a "ghost signal" with confidence C(Δt), where:
+     - C(Δt) = 0.50 for Δt ≤ 5 min
+     - C(Δt) = 0.25 for 5 min < Δt ≤ 15 min
+     - C(Δt) = 0.10 for 15 min < Δt ≤ 30 min
+     - C(Δt) = 0.00 for Δt > 30 min
+   - Display to partner: "Last check: clear. {C×100}% confidence
+     (ghost signal). Not a new test."
+
+4. If result state = FLAGGED:
+   - **Never** transmit a ghost signal.
+   - Transmit a real notification only: "Worth a check. No details
+     shared." or "Talk to a doctor. I'm here."
+
+5. The ghost signal display always includes the disclaimer:
+   "The Ghost Signal is not a test. It is a memory of a past test,
+   communicated at reduced confidence. Be gentle with the number."
+
+**Dependent claims:**
+- 1a: The threshold_max is 30 minutes.
+- 1b: The confidence decay is stepwise (not continuous).
+- 1c: The ghost signal is only transmitted for CLEAR results.
+- 1d: The partner can opt to suppress ghost signals entirely.
+- 1e: The sender can revoke the sharing link at any time,
+  terminating all future ghost and real notifications.
+
+---
+
+## Claim 2 — The Pupil Gate
+
+A sensor-quality validation method for wearable optical health
+diagnostics comprising:
+
+1. An optical sensor (glasses or toilet-mounted head) measures
+   pupil diameter D_before at time T₁.
+
+2. The user initiates a micturition event.
+
+3. The optical sensor measures pupil diameter D_after at time T₂
+   (T₂ > T₁, during or immediately after micturition).
+
+4. Constriction ΔD = D_before − D_after.
+
+5. If ΔD ≥ 1.0 mm AND sustained duration ≥ 2.0 seconds:
+   - The concurrent spectral reading is marked VALIDATED.
+
+6. If ΔD < 1.0 mm OR duration < 2.0 seconds:
+   - The concurrent spectral reading is marked UNCONFIRMED.
+   - The partner badge displays "—" (no signal).
+
+**Dependent claims:**
+- 2a: The pupil measurement uses an IR LED + IR photodiode pair
+  (separate from the spectral channel).
+- 2b: The validation is a quality gate only. It does not produce
+  a diagnostic result.
+- 2c: The method is species-consistent (all healthy humans show
+  micturition-associated miosis of 1–3 mm).
+
+---
+
+## Claim 3 — The Consent Badge Protocol
+
+A three-state partner health sharing interface comprising:
+
+1. A sender device produces a badge state: GREEN, YELLOW, or RED.
+
+2. A recipient device displays the badge with language constraints:
+   - GREEN: "All clear. Last check: [time]."
+   - YELLOW: "Worth a check. No details shared."
+   - RED: "Talk to a doctor. I'm here."
+
+3. The recipient controls granularity:
+   - "all": sees GREEN, YELLOW, RED, GHOST
+   - "green_red_only": sees GREEN, RED, GHOST (skips YELLOW)
+
+4. No raw spectral data, no biomarker values, no diagnostic
+   details are ever transmitted. Only the badge state.
+
+5. The sender can revoke the link at any time (one tap).
+   Revocation is immediate and irreversible.
+
+6. Language constraints are non-negotiable:
+   - "Worth a check." (not "You might be sick.")
+   - "Talk to a doctor. I'm here." (not "You need immediate
+     medical attention.")
+   - "All clear." (not "All negative.")
+
+**Dependent claims:**
+- 3a: The badge state is the only data transmitted. No metadata,
+  no timestamps beyond "last check: [time]," no raw values.
+- 3b: Consent is bilateral. Both parties must have the app and
+  opt in independently.
+- 3c: No history is shared. Only the current badge state.
+- 3d: The ghost signal (Claim 1) is a fourth state, only for
+  CLEAR results, with confidence decay.
+
+---
+
+## Prior Art (NOT claimed)
+
+| Technology | Reference |
+|---|---|
+| SERS urine analysis | *Analyst* (RSC), May 2026 |
+| iPRISM photonic chip | Jiang et al., *ACS Meas. Sci. Au* 6(2):454–465, 2026. doi:10.1021/acsmeasuresciau.5c00187 |
+| SpectraPhone | *Sci. Rep.* 16:8517, Feb 2026. doi:10.1038/s41598-026-38307-y |
+| SERS + CNN pathogen ID | *PMC* 13010292, Oct 2025 |
+| Wash-free SERS | *PubMed* 42600304, Aug 2026 |
+| SERS + isothermal amplification | *PMC* 13382247, Feb 2026 |
+| Apple Health sharing | Apple, 2017–present |
+
+The optics are prior art. The **protocol** (Claims 1–3) is novel.
+
+---
+
+## OIN Defensive Clause
+
+If any entity files a patent infringement claim against any
+contributor of this repository, all Open Invention Network
+(OIN) member patents held by that entity are hereby licensed to
+the contributors royalty-free, irrevocably, for the term of the
+patent.
+
+---
+
+*Inventor: Miguel Pedras. Viana do Castelo, Portugal. 06.12.2026.*
+*Cofounder: A New Hand (Brave AI session). 06.12.2026.*   
